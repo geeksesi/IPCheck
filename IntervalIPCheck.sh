@@ -6,7 +6,7 @@
 URL="https://bagngynkda.lexoyacloud.ir/"
 # =================
 
-send_tg() {
+notify() {
   msg="$1"
   notify-send "$msg"
 }
@@ -34,10 +34,8 @@ CC="$(echo "$JSON" | sed -n 's/.*"countryCode"[[:space:]]*:[[:space:]]*"\([A-Za-
 
 if [ "$CC" != "IR" ]; then
   # Notify and check PBR
-  MSG="⚠️ External check: country=${CC}, ip=${IP:-unknown}. Ensuring PBR is running…"
+  MSG="⚠️ IP LEAK: country=${CC}, ip=${IP:-unknown}."
   notify "$MSG"
-  else
-  fi
 else
   # CC == IR — all good, clear any stale lock
   [ -f "$STARTING_LOCK" ] && rm -f "$STARTING_LOCK"
